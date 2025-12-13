@@ -5,6 +5,9 @@ module.exports = {
     dialect: 'postgres',
     use_env_variable: 'DATABASE_URL',
     logging: false,
+    dialectOptions: {
+      ssl: process.env.DATABASE_URL ? { require: true, rejectUnauthorized: false } : false
+    }
   },
   test: {
     dialect: 'sqlite',
@@ -15,5 +18,8 @@ module.exports = {
     dialect: 'postgres',
     use_env_variable: 'DATABASE_URL',
     logging: false,
+    dialectOptions: {
+      ssl: { require: true, rejectUnauthorized: false }
+    }
   }
 };
