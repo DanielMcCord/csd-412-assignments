@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 
-const API_URL = 'http://localhost:4000/api/publishers';
+const API_BASE = import.meta.env.VITE_API_URL || '';
+const API_URL = `${API_BASE}/api/publishers`;
 
 export default function PublishersPage() {
   const [publishers, setPublishers] = useState([]);

@@ -31,7 +31,7 @@ describe('AuthorsPage', () => {
       expect(screen.getByText(/Frank Herbert/i)).toBeInTheDocument();
     });
 
-    expect(global.fetch).toHaveBeenCalledWith('http://localhost:4000/api/authors');
-    expect(global.fetch).toHaveBeenCalledWith('http://localhost:4000/api/authors', expect.objectContaining({ method: 'POST' }));
+    expect(global.fetch).toHaveBeenCalledWith(expect.stringMatching(/\/api\/authors$/));
+    expect(global.fetch).toHaveBeenCalledWith(expect.stringMatching(/\/api\/authors$/), expect.objectContaining({ method: 'POST' }));
   });
 });

@@ -40,9 +40,9 @@ describe('BooksPage', () => {
       expect(screen.getByText(/Dune/i)).toBeInTheDocument();
     });
 
-    // Ensure fetch was called with correct endpoints
-    expect(global.fetch).toHaveBeenCalledWith('http://localhost:4000/api/books');
-    expect(global.fetch).toHaveBeenCalledWith('http://localhost:4000/api/books', expect.objectContaining({
+    // Ensure fetch was called with correct endpoints (relative or absolute)
+    expect(global.fetch).toHaveBeenCalledWith(expect.stringMatching(/\/api\/books$/));
+    expect(global.fetch).toHaveBeenCalledWith(expect.stringMatching(/\/api\/books$/), expect.objectContaining({
       method: 'POST',
       headers: expect.objectContaining({ 'Content-Type': 'application/json' }),
     }));

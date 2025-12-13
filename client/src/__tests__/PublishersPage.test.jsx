@@ -31,7 +31,7 @@ describe('PublishersPage', () => {
       expect(screen.getByText(/Ace Books/i)).toBeInTheDocument();
     });
 
-    expect(global.fetch).toHaveBeenCalledWith('http://localhost:4000/api/publishers');
-    expect(global.fetch).toHaveBeenCalledWith('http://localhost:4000/api/publishers', expect.objectContaining({ method: 'POST' }));
+    expect(global.fetch).toHaveBeenCalledWith(expect.stringMatching(/\/api\/publishers$/));
+    expect(global.fetch).toHaveBeenCalledWith(expect.stringMatching(/\/api\/publishers$/), expect.objectContaining({ method: 'POST' }));
   });
 });
